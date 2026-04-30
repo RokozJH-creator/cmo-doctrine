@@ -215,9 +215,8 @@ REQUIRED CLARIFICATION (if Borderline)
 | `./brand-doctrine.md` is missing | Hard-fail. See agent-instructions.md §Doctrine Missing. |
 | Frontmatter is malformed | Hard-fail with specific pointer to the broken field. See §Malformed Frontmatter. |
 | The Bet is empty, missing, or fluff | Refuse. Point user to The Bet section in the template. |
-| `mode_split: unknown` with no resolution date | Refuse. Resolution date is mandatory. |
-| `mode_split: unknown` with resolution date | Run diagnostic per agent-instructions.md §Mode Split Diagnostic. |
-| User refuses to answer the diagnostic | Decline to produce any mode. Doctrine cannot operate without target split. |
+| `mode_split: unknown` | Refuse all modes. Point user to set the split themselves. See agent-instructions.md §Unknown Mode Split. |
+| User refuses to set a mode split | The skill does not run. Setting a split is the user's call. |
 | Conflicting Doctrine Updates entries | Most recent dated entry wins. Surface conflict in output header. |
 | Last weekly brief is less than 7 full days old | Refuse weekly mode unless override condition is met. |
 | `last_quarterly_review` is more than 90 days old | Refuse weekly mode. Run quarterly review first. |

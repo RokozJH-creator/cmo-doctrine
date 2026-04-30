@@ -20,7 +20,7 @@ Before producing any output, verify in this order:
 1. **Doctrine exists.** Read `./brand-doctrine.md`. If missing, hard-fail per §Doctrine Missing.
 2. **Frontmatter valid.** Required fields: `type`, `brand`, `status`, `horizon`, `mode_split`, `filter`, `last_reviewed`, `review_cadence_days`, `weekly_review_day`, `brief_storage`, `last_quarterly_review`, `last_annual_review`. If any missing or malformed, hard-fail per §Malformed Frontmatter.
 3. **The Bet is real.** Read The Bet section. If empty, missing, or contains load-bearing weak words ("innovative," "authentic," "human-centered"), hard-fail per §Empty Bet.
-4. **Mode split set.** If `mode_split: unknown` without resolution date, hard-fail. If with resolution date, run §Mode Split Diagnostic.
+4. **Mode split set.** If `mode_split: unknown`, hard-fail per §Unknown Mode Split.
 5. **Cascading dependency check.** Compare today's date against `last_annual_review` and `last_quarterly_review`:
    - If `last_annual_review` is more than 365 days ago → block all modes except Stress Test. Force Annual Strategy Review.
    - If `last_quarterly_review` is more than 90 days ago → block Weekly Brief. Force Quarterly Anchor Review.
@@ -104,43 +104,28 @@ Do not produce any output.
 
 ---
 
-## Mode Split Diagnostic
+## Unknown Mode Split
 
-Triggered when `mode_split: unknown (resolve by YYYY-MM-DD)` is set.
+Triggered when `mode_split: unknown` is set, with or without resolution date.
 
-Maximum three questions. Never more.
+The skill does not propose mode splits. Proposing a split is strategy generation, which the skill refuses across all modes. The user commits to a split before the skill runs.
 
-**Question 1:** What is the dominant pressure on your marketing org right now?
-- A. Hit short-term revenue or pipeline numbers
-- B. Build a brand position that doesn't yet exist or isn't clear
-- C. Defend a strong brand against erosion or competitive pressure
+Response (verbatim):
 
-**Question 2:** Looking back at last quarter, where did your team's actual hours go?
-- A. Mostly capture — build was squeezed
-- B. Mostly build — capture was under-resourced
-- C. Mostly maintain — neither got real attention
-- D. Roughly balanced
+> The skill does not run on doctrine where mode_split is unknown. Setting a build/capture/maintain target is a strategic call the user makes; the skill enforces against it but does not generate it.
+>
+> Open `./brand-doctrine.md`, navigate to the Mode Split section. Read the three modes (build, capture, maintain). Decide the rough split that fits your current pressure and horizon. Common starting points:
+>
+> - 50/30/20 if your bet is balanced and capture pays bills while build compounds
+> - 60/25/15 if brand position is unclear and build needs to dominate
+> - 30/55/15 if revenue pressure dominates this quarter
+> - 35/25/40 if defending against erosion is the dominant pressure
+>
+> These are reference points, not recommendations. Pick the split that matches your actual constraints, update `mode_split` in frontmatter (e.g., `mode_split: "50/30/20"`), and re-run me.
+>
+> If the split needs to change later, the annual review will surface evidence for revision.
 
-**Question 3:** If you had to defund one mode for the next quarter, which?
-- A. Build
-- B. Capture
-- C. Maintain
-
-Map answers to a starting split:
-
-| Q1 | Q2 | Proposed split | Rationale |
-|---|---|---|---|
-| A | A | 25/60/15 | Capture-heavy by design; conscious choice given pressure. |
-| A | B | 35/45/20 | Capture-leaning correction from build-heavy past. |
-| A | * | 30/55/15 | Capture-leaning; revenue pressure dominates. |
-| B | A | 55/30/15 | Build-leaning correction from capture-heavy past. |
-| B | B | 60/25/15 | Build-heavy by design; brand position needs work. |
-| B | * | 50/30/20 | Canonical split; build matters but capture pays bills. |
-| C | * | 35/25/40 | Maintain-leaning; defensive posture. |
-
-If Q3 contradicts the mapping, surface and ask for resolution. Once accepted, instruct user to update frontmatter and remove the `unknown` flag. Then proceed.
-
-If user refuses to commit to a split, refuse all modes.
+Do not produce any output. Do not run the diagnostic. Do not propose a specific split.
 
 ---
 

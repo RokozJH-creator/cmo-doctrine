@@ -3,7 +3,7 @@ type: brand-doctrine
 brand: <your brand or product name>
 status: active
 horizon: "<fixed-date or rolling>"
-mode_split: unknown                  # set to "50/30/20" format once defined; "unknown" must include a resolution date
+mode_split: "50/30/20"               # required: build/capture/maintain percentages, must sum to 100. The skill refuses to run on "unknown".
 filter: [brand_fit, audience_reach, narrative_compounding, channel_economics]
 last_reviewed: YYYY-MM-DD
 review_cadence_days: 90
@@ -158,7 +158,16 @@ last_annual_review: YYYY-MM-DD       # required; set to today when first creatin
 >
 > A common failure mode is 20/70/10, where capture eats build because capture is legible to the rest of the org. If your stated split is 50/30/20 and your actual split is 25/65/10, the doctrine is right and the execution is wrong. The agent will surface this every week.
 >
-> If you don't yet know your target split, leave `mode_split: unknown (resolve by YYYY-MM-DD)` in the frontmatter. The resolution date is required. Without it, "unknown" quietly becomes permanent, which defeats the point. The agent will run a three-question diagnostic on first invocation and propose a starting split.
+> Set your target split in the frontmatter (`mode_split` field) before running the skill for the first time. The skill refuses to run on `mode_split: unknown` because proposing a split is strategy generation, which the skill does not do.
+>
+> Common reference points:
+>
+> - 50/30/20 — balanced bet, capture pays bills while build compounds
+> - 60/25/15 — brand position is unclear, build needs to dominate
+> - 30/55/15 — revenue pressure dominates this quarter
+> - 35/25/40 — defending against erosion is the dominant pressure
+>
+> These are reference points, not recommendations. Pick the split that matches your actual constraints. If the split needs to change later, the annual review will surface evidence for revision.
 
 (set the split in frontmatter; notes optional below)
 

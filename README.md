@@ -104,14 +104,6 @@ If you ask it for any of these, it will refuse with a citation to the rule it's 
 
 ---
 
-## Where this fits in the landscape
-
-A category of CMO-shaped AI skills already exists. Most of it falls into two patterns. The first generates marketing work: cold emails, ad copy, campaign structures, content calendars, launch plans. The second offers advisory recommendations: ROI analysis, channel mix, go-to-market frameworks, executive decision support. Both are useful. Both are different from what this skill does.
-
-CMO Doctrine does not generate marketing work and does not advise. It enforces. It reads strategy you wrote and refuses execution that violates it. The output register is decision, not recommendation. The relationship to the user's plate is rejection, not augmentation. If you already use an execution skill or an advisory skill, this is the third leg of the stool: the discipline layer that holds the doctrine and refuses what should be refused. The three compose. They don't compete.
-
----
-
 ## What you need before you start
 
 A brand doctrine document. Written by you. Roughly 30 to 60 minutes the first time, ten minutes per quarter to revise.
@@ -133,9 +125,9 @@ The skill is built for Claude Code. Two install paths:
 ```bash
 mkdir -p ~/.claude/skills/cmo-doctrine
 cd ~/.claude/skills/cmo-doctrine
-curl -O https://raw.githubusercontent.com/<your-username>/cmo-doctrine/main/SKILL.md
-curl -O https://raw.githubusercontent.com/<your-username>/cmo-doctrine/main/agent-instructions.md
-curl -O https://raw.githubusercontent.com/<your-username>/cmo-doctrine/main/brand-doctrine-template.md
+curl -O https://raw.githubusercontent.com/RokozJH-creator/cmo-doctrine/main/SKILL.md
+curl -O https://raw.githubusercontent.com/RokozJH-creator/cmo-doctrine/main/agent-instructions.md
+curl -O https://raw.githubusercontent.com/RokozJH-creator/cmo-doctrine/main/brand-doctrine-template.md
 ```
 
 **Project-only** — available in a single working directory:
@@ -190,17 +182,17 @@ Briefs are saved to `./cmo-briefs/YYYY-MM-DD-cmo-brief.md` by default. Set `brie
 
 ---
 
-## Architecture
+## How it holds together
 
-Three files, in strict precedence order:
+The skill has three parts. Each one has a job. They report to each other in strict order, and that order is what makes the discipline work.
 
-1. **`brand-doctrine.md`** (in your working directory) — the source of truth for your strategy. The Doctrine Updates section at the top is authoritative when it conflicts with the body.
-2. **`SKILL.md`** (in the skills directory) — the constitution. Defines triggers, refusals, the four modes, severity levels, cascading dependency, and non-negotiable behaviors.
-3. **`agent-instructions.md`** (in the skills directory) — the computation layer. Procedures for the diagnostic, citation enforcement, mode balance calculation, severity assignment, override conditions, and the four mode-specific procedures.
+**Your doctrine is the law.** The `brand-doctrine.md` you write in your working directory is the only source of strategic truth. The agent reads it, cites it verbatim, and never overrides it. If the doctrine is wrong, you revise it. The agent does not.
 
-The doctrine is always above the agent. The agent never overrides the user's written strategy, even when the strategy looks wrong. If the doctrine is wrong, the user revises it. The agent does not.
+**The constitution is the enforcement layer.** `SKILL.md` defines what the skill will and will not do. Trigger phrases, refusals, the brief format, severity assignment, the cascading dependency rule. Eleven non-negotiable behaviors that hold across all four modes. When you ask for something the skill won't produce, the constitution is what refuses.
 
-Every output the agent produces maps traceably to a doctrine line, a SKILL.md rule, and an agent-instructions procedure. If that chain breaks, the output is fabrication and is suppressed.
+**The procedures are the work.** `agent-instructions.md` is where the actual logic lives: how the weekly brief reads your plate, how the stress test classifies failures, how the annual review audits twelve months of evidence. None of these procedures override the doctrine or the constitution. They execute under both.
+
+The order is absolute. Doctrine outranks the constitution outranks the procedures. When sources of truth conflict, the higher one wins. Every decision the skill produces traces back to a specific line in your doctrine, a specific rule in the constitution, and a specific procedure that executed.
 
 ---
 
